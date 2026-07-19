@@ -17,7 +17,7 @@ hands = mp_hands.Hands(
 # ============================================================
 # 2. Config — change GESTURE_NAME each time you record a new gesture
 # ============================================================
-GESTURE_NAME = "rest"   # <-- first gesture. Next time: "hi_five", then "neutral", etc.
+GESTURE_NAME = "okey"   # <-- first gesture. Next time: "hi_five", then "neutral", etc.
 CSV_FILE = "gesture_data.csv"
 
 # ============================================================
