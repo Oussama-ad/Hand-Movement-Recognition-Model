@@ -3,9 +3,7 @@ import mediapipe as mp
 import csv
 import os
 
-# ============================================================
 # 1. Setup MediaPipe hand detection
-# ============================================================
 mp_hands = mp.solutions.hands
 mp_drawing = mp.solutions.drawing_utils
 hands = mp_hands.Hands(
@@ -14,24 +12,19 @@ hands = mp_hands.Hands(
     min_tracking_confidence=0.7
 )
 
-# ============================================================
 # 2. Config — change GESTURE_NAME each time you record a new gesture
-# ============================================================
 GESTURE_NAME = "okey"   # <-- first gesture. Next time: "hi_five", then "neutral", etc.
 CSV_FILE = "gesture_data.csv"
 
-# ============================================================
 # 3. Create the CSV with headers if it doesn't exist yet
 #    Columns: position, x0, y0, z0, x1, y1, z1, ... x20, y20, z20
-# ============================================================
+
 if not os.path.exists(CSV_FILE):
     header = ["position"] + [f"{axis}{i}" for i in range(21) for axis in ("x", "y", "z")]
     with open(CSV_FILE, mode="w", newline="") as f:
         csv.writer(f).writerow(header)
 
-# ============================================================
 # 4. Open the webcam
-# ============================================================
 cap = cv2.VideoCapture(0)
 samples_saved = 0
 
@@ -39,9 +32,7 @@ print(f"Recording gesture: {GESTURE_NAME}")
 print("Hold the gesture, move your hand slightly, press 's' to save a sample.")
 print("Press 'q' to quit when you have enough samples (aim for 50-100).")
 
-# ============================================================
 # 5. Main loop — runs continuously, reading one frame at a time
-# ============================================================
 while True:
     success, frame = cap.read()
     if not success:
@@ -68,10 +59,8 @@ while True:
 
     key = cv2.waitKey(1) & 0xFF
 
-    # ------------------------------------------------------
     # 6. When 's' is pressed AND a hand is currently detected:
     #    flatten the 21 landmarks into one row and save it
-    # ------------------------------------------------------
     if key == ord('s') and hand_landmarks is not None:
         row = [GESTURE_NAME]
         for lm in hand_landmarks.landmark:
@@ -86,9 +75,7 @@ while True:
     if key == ord('q'):
         break
 
-# ============================================================
 # 7. Cleanup
-# ============================================================
 cap.release()
 cv2.destroyAllWindows()
 print(f"Done. Total samples saved this session: {samples_saved}")
